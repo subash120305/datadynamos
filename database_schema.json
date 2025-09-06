@@ -1,0 +1,503 @@
+{
+  "buildings": {
+    "columns": [
+      "building_id",
+      "name",
+      "location",
+      "total_area",
+      "floors",
+      "created_at",
+      "updated_at"
+    ],
+    "description": "Main building information",
+    "sample_data": [
+      [
+        "B001",
+        "Engineering Block",
+        "North Campus",
+        15000,
+        5,
+        "2024-01-01",
+        "2024-01-01"
+      ],
+      [
+        "B002",
+        "Academic Block",
+        "Central Campus",
+        12000,
+        4,
+        "2024-01-01",
+        "2024-01-01"
+      ],
+      [
+        "B003",
+        "Admin Block",
+        "South Campus",
+        8000,
+        3,
+        "2024-01-01",
+        "2024-01-01"
+      ]
+    ]
+  },
+  "rooms": {
+    "columns": [
+      "room_id",
+      "building_id",
+      "floor",
+      "room_type",
+      "capacity",
+      "area",
+      "hvac_zone",
+      "created_at"
+    ],
+    "description": "Individual room details with HVAC zones",
+    "sample_data": [
+      [
+        "R001",
+        "B001",
+        1,
+        "Conference Room",
+        20,
+        150,
+        "HVAC_Z1",
+        "2024-01-01"
+      ],
+      [
+        "R002",
+        "B001",
+        1,
+        "Classroom",
+        50,
+        300,
+        "HVAC_Z1",
+        "2024-01-01"
+      ],
+      [
+        "R003",
+        "B001",
+        2,
+        "Lab",
+        30,
+        250,
+        "HVAC_Z2",
+        "2024-01-01"
+      ],
+      [
+        "R004",
+        "B002",
+        1,
+        "Office",
+        10,
+        100,
+        "HVAC_Z3",
+        "2024-01-01"
+      ]
+    ]
+  },
+  "iot_devices": {
+    "columns": [
+      "device_id",
+      "device_type",
+      "location",
+      "room_id",
+      "building_id",
+      "status",
+      "installed_date",
+      "last_maintenance"
+    ],
+    "description": "IoT sensors and devices deployment",
+    "sample_data": [
+      [
+        "D001",
+        "Temperature Sensor",
+        "Room R001",
+        "R001",
+        "B001",
+        "Active",
+        "2024-01-15",
+        "2024-06-01"
+      ],
+      [
+        "D002",
+        "Occupancy Sensor",
+        "Room R001",
+        "R001",
+        "B001",
+        "Active",
+        "2024-01-15",
+        "2024-06-01"
+      ],
+      [
+        "D003",
+        "Energy Meter",
+        "HVAC Zone 1",
+        "R001",
+        "B001",
+        "Active",
+        "2024-01-15",
+        "2024-06-01"
+      ],
+      [
+        "D004",
+        "Light Sensor",
+        "Room R002",
+        "R002",
+        "B001",
+        "Active",
+        "2024-01-15",
+        "2024-06-01"
+      ],
+      [
+        "D005",
+        "CO2 Sensor",
+        "Room R002",
+        "R002",
+        "B001",
+        "Active",
+        "2024-01-15",
+        "2024-06-01"
+      ]
+    ]
+  },
+  "energy_logs": {
+    "columns": [
+      "log_id",
+      "device_id",
+      "timestamp",
+      "energy_consumption_kwh",
+      "voltage",
+      "current",
+      "power_factor",
+      "temperature",
+      "humidity"
+    ],
+    "description": "Time-series energy consumption data",
+    "sample_data": [
+      [
+        1,
+        "D003",
+        "2024-09-06 08:00:00",
+        12.5,
+        230.5,
+        54.3,
+        0.95,
+        22.1,
+        45.2
+      ],
+      [
+        2,
+        "D003",
+        "2024-09-06 08:15:00",
+        14.2,
+        231.2,
+        61.7,
+        0.94,
+        22.3,
+        44.8
+      ],
+      [
+        3,
+        "D003",
+        "2024-09-06 08:30:00",
+        16.8,
+        229.8,
+        73.1,
+        0.93,
+        22.8,
+        44.5
+      ],
+      [
+        4,
+        "D003",
+        "2024-09-06 08:45:00",
+        18.3,
+        230.1,
+        79.5,
+        0.92,
+        23.2,
+        44.1
+      ]
+    ]
+  },
+  "occupancy_logs": {
+    "columns": [
+      "log_id",
+      "room_id",
+      "timestamp",
+      "occupancy_count",
+      "motion_detected",
+      "co2_level",
+      "light_level"
+    ],
+    "description": "Real-time occupancy and environmental data",
+    "sample_data": [
+      [
+        1,
+        "R001",
+        "2024-09-06 08:00:00",
+        5,
+        true,
+        420,
+        300
+      ],
+      [
+        2,
+        "R001",
+        "2024-09-06 08:15:00",
+        12,
+        true,
+        650,
+        450
+      ],
+      [
+        3,
+        "R001",
+        "2024-09-06 08:30:00",
+        18,
+        true,
+        780,
+        520
+      ],
+      [
+        4,
+        "R002",
+        "2024-09-06 08:00:00",
+        25,
+        true,
+        520,
+        400
+      ]
+    ]
+  },
+  "room_bookings": {
+    "columns": [
+      "booking_id",
+      "room_id",
+      "user_id",
+      "booking_start",
+      "booking_end",
+      "purpose",
+      "attendees",
+      "status",
+      "auto_released"
+    ],
+    "description": "Room reservation system with auto-release",
+    "sample_data": [
+      [
+        1,
+        "R001",
+        "U001",
+        "2024-09-06 09:00:00",
+        "2024-09-06 10:00:00",
+        "Team Meeting",
+        8,
+        "Active",
+        false
+      ],
+      [
+        2,
+        "R002",
+        "U002",
+        "2024-09-06 10:00:00",
+        "2024-09-06 11:30:00",
+        "Lecture",
+        45,
+        "Active",
+        false
+      ],
+      [
+        3,
+        "R003",
+        "U003",
+        "2024-09-06 08:00:00",
+        "2024-09-06 09:00:00",
+        "Lab Session",
+        20,
+        "Auto-Released",
+        true
+      ],
+      [
+        4,
+        "R001",
+        "U004",
+        "2024-09-06 14:00:00",
+        "2024-09-06 15:00:00",
+        "Project Review",
+        6,
+        "Scheduled",
+        false
+      ]
+    ]
+  },
+  "energy_optimization_history": {
+    "columns": [
+      "optimization_id",
+      "timestamp",
+      "building_id",
+      "optimization_type",
+      "energy_saved_kwh",
+      "cost_saved",
+      "ai_confidence",
+      "actions_taken"
+    ],
+    "description": "AI optimization decisions and results",
+    "sample_data": [
+      [
+        1,
+        "2024-09-06 08:30:00",
+        "B001",
+        "HVAC_Adjustment",
+        5.2,
+        2.6,
+        0.94,
+        "Reduced AC temperature by 2\u00b0C in unused zones"
+      ],
+      [
+        2,
+        "2024-09-06 09:15:00",
+        "B002",
+        "Lighting_Control",
+        1.8,
+        0.9,
+        0.89,
+        "Dimmed lights in low-occupancy areas"
+      ],
+      [
+        3,
+        "2024-09-06 10:00:00",
+        "B001",
+        "Equipment_Shutdown",
+        3.4,
+        1.7,
+        0.96,
+        "Powered down AV equipment in unused conference rooms"
+      ],
+      [
+        4,
+        "2024-09-06 11:30:00",
+        "B003",
+        "Peak_Load_Management",
+        8.1,
+        4.05,
+        0.92,
+        "Shifted non-critical loads during peak hours"
+      ]
+    ]
+  },
+  "anomaly_detection": {
+    "columns": [
+      "anomaly_id",
+      "device_id",
+      "timestamp",
+      "anomaly_type",
+      "severity",
+      "description",
+      "ai_confidence",
+      "resolved",
+      "resolution_action"
+    ],
+    "description": "Energy anomalies and equipment malfunctions",
+    "sample_data": [
+      [
+        1,
+        "D003",
+        "2024-09-06 07:45:00",
+        "Energy_Spike",
+        "High",
+        "Unexpected 40% increase in consumption",
+        0.91,
+        true,
+        "HVAC filter replacement"
+      ],
+      [
+        2,
+        "D001",
+        "2024-09-06 09:20:00",
+        "Temperature_Drift",
+        "Medium",
+        "Temperature reading 5\u00b0C above normal",
+        0.87,
+        false,
+        "Under investigation"
+      ],
+      [
+        3,
+        "D005",
+        "2024-09-06 10:10:00",
+        "CO2_Anomaly",
+        "Low",
+        "CO2 levels inconsistent with occupancy",
+        0.78,
+        true,
+        "Sensor calibrated"
+      ],
+      [
+        4,
+        "D002",
+        "2024-09-06 11:05:00",
+        "Sensor_Malfunction",
+        "High",
+        "Occupancy sensor not responding",
+        0.95,
+        false,
+        "Maintenance scheduled"
+      ]
+    ]
+  },
+  "sustainability_metrics": {
+    "columns": [
+      "metric_id",
+      "building_id",
+      "date",
+      "total_energy_kwh",
+      "renewable_energy_kwh",
+      "carbon_footprint_kg",
+      "energy_efficiency_rating",
+      "green_score"
+    ],
+    "description": "Daily sustainability and compliance metrics",
+    "sample_data": [
+      [
+        1,
+        "B001",
+        "2024-09-05",
+        245.6,
+        98.2,
+        147.4,
+        8.2,
+        85
+      ],
+      [
+        2,
+        "B002",
+        "2024-09-05",
+        198.3,
+        79.3,
+        119.0,
+        8.5,
+        87
+      ],
+      [
+        3,
+        "B003",
+        "2024-09-05",
+        156.7,
+        62.7,
+        94.0,
+        8.0,
+        82
+      ],
+      [
+        4,
+        "B001",
+        "2024-09-06",
+        238.9,
+        101.5,
+        143.3,
+        8.3,
+        86
+      ]
+    ]
+  }
+}

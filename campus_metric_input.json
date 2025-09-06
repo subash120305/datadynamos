@@ -1,0 +1,368 @@
+{
+  "timestamp": "2025-09-06T14:39:18.061179",
+  "campus_info": {
+    "name": "Aptean Smart Campus",
+    "total_buildings": 3,
+    "total_rooms": 45,
+    "total_area_sqft": 35000,
+    "operating_hours": "06:00-22:00",
+    "timezone": "IST"
+  },
+  "sensor_readings": {
+    "energy_meters": [
+      {
+        "device_id": "EM_B001_MAIN",
+        "building_id": "B001",
+        "timestamp": "2025-09-06T14:39:18.060789",
+        "current_power_kw": 41.75,
+        "voltage": 224.17,
+        "current": 198.13040824829943,
+        "power_factor": 0.96,
+        "total_consumption_today_kwh": 361.61,
+        "peak_demand_today_kw": 45.2,
+        "cost_today_inr": 1627.2450000000001
+      },
+      {
+        "device_id": "EM_B002_MAIN",
+        "building_id": "B002",
+        "timestamp": "2025-09-06T14:39:18.060837",
+        "current_power_kw": 28.6,
+        "voltage": 224.43,
+        "current": 131.37519976150347,
+        "power_factor": 0.98,
+        "total_consumption_today_kwh": 278.03249999999997,
+        "peak_demand_today_kw": 38.7,
+        "cost_today_inr": 1251.1462499999998
+      },
+      {
+        "device_id": "EM_B003_MAIN",
+        "building_id": "B003",
+        "timestamp": "2025-09-06T14:39:18.060866",
+        "current_power_kw": 24.73,
+        "voltage": 235.0,
+        "current": 115.64180500350713,
+        "power_factor": 0.92,
+        "total_consumption_today_kwh": 212.58,
+        "peak_demand_today_kw": 29.3,
+        "cost_today_inr": 956.61
+      }
+    ],
+    "environmental_sensors": [
+      {
+        "device_id": "ENV_R001",
+        "room_id": "R001",
+        "building_id": "B001",
+        "temperature_c": 28,
+        "humidity_percent": 46.8,
+        "co2_ppm": 549.89,
+        "light_level_lux": 599.38,
+        "noise_level_db": 47.25,
+        "air_quality_index": 85.011
+      },
+      {
+        "device_id": "ENV_R002",
+        "room_id": "R002",
+        "building_id": "B001",
+        "temperature_c": 28,
+        "humidity_percent": 48.79,
+        "co2_ppm": 350,
+        "light_level_lux": 516.55,
+        "noise_level_db": 51.33,
+        "air_quality_index": 105.0
+      },
+      {
+        "device_id": "ENV_R003",
+        "room_id": "R003",
+        "building_id": "B001",
+        "temperature_c": 26.29,
+        "humidity_percent": 51.99,
+        "co2_ppm": 381.11,
+        "light_level_lux": 512.31,
+        "noise_level_db": 49.93,
+        "air_quality_index": 101.889
+      }
+    ],
+    "occupancy_sensors": [
+      {
+        "device_id": "OCC_R001",
+        "room_id": "R001",
+        "current_occupancy": 11,
+        "max_capacity": 20,
+        "motion_detected": true,
+        "entry_count_today": 57,
+        "avg_occupancy_today": 8.5,
+        "utilization_percent": 55.00000000000001
+      },
+      {
+        "device_id": "OCC_R002",
+        "room_id": "R002",
+        "current_occupancy": 32,
+        "max_capacity": 50,
+        "motion_detected": true,
+        "entry_count_today": 159,
+        "avg_occupancy_today": 24.38,
+        "utilization_percent": 64.0
+      },
+      {
+        "device_id": "OCC_R003",
+        "room_id": "R003",
+        "current_occupancy": 12,
+        "max_capacity": 30,
+        "motion_detected": true,
+        "entry_count_today": 74,
+        "avg_occupancy_today": 16.57,
+        "utilization_percent": 40.0
+      }
+    ],
+    "hvac_controllers": [
+      {
+        "device_id": "HVAC_Z001",
+        "zone": "Zone_1_B001",
+        "building_id": "B001",
+        "current_setpoint_c": 22.0,
+        "actual_temperature_c": 24.2,
+        "fan_speed_percent": 75,
+        "damper_position_percent": 60,
+        "energy_consumption_kw": 8.5,
+        "operating_mode": "cooling",
+        "efficiency_rating": 0.82
+      },
+      {
+        "device_id": "HVAC_Z002",
+        "zone": "Zone_2_B001",
+        "building_id": "B001",
+        "current_setpoint_c": 23.0,
+        "actual_temperature_c": 23.8,
+        "fan_speed_percent": 60,
+        "damper_position_percent": 45,
+        "energy_consumption_kw": 6.2,
+        "operating_mode": "cooling",
+        "efficiency_rating": 0.89
+      }
+    ]
+  },
+  "historical_patterns": {
+    "energy_consumption_hourly": [
+      {
+        "hour": 0,
+        "avg_consumption_kw": 8.2,
+        "std_deviation": 1.5
+      },
+      {
+        "hour": 1,
+        "avg_consumption_kw": 7.8,
+        "std_deviation": 1.2
+      },
+      {
+        "hour": 6,
+        "avg_consumption_kw": 15.5,
+        "std_deviation": 3.2
+      },
+      {
+        "hour": 9,
+        "avg_consumption_kw": 35.8,
+        "std_deviation": 8.1
+      },
+      {
+        "hour": 12,
+        "avg_consumption_kw": 42.3,
+        "std_deviation": 9.5
+      },
+      {
+        "hour": 15,
+        "avg_consumption_kw": 38.7,
+        "std_deviation": 7.8
+      },
+      {
+        "hour": 18,
+        "avg_consumption_kw": 25.2,
+        "std_deviation": 5.1
+      },
+      {
+        "hour": 22,
+        "avg_consumption_kw": 12.1,
+        "std_deviation": 2.8
+      }
+    ],
+    "occupancy_patterns": [
+      {
+        "day_of_week": "Monday",
+        "peak_hour": 14,
+        "avg_peak_occupancy": 78.5
+      },
+      {
+        "day_of_week": "Tuesday",
+        "peak_hour": 11,
+        "avg_peak_occupancy": 82.1
+      },
+      {
+        "day_of_week": "Wednesday",
+        "peak_hour": 13,
+        "avg_peak_occupancy": 85.3
+      },
+      {
+        "day_of_week": "Thursday",
+        "peak_hour": 10,
+        "avg_peak_occupancy": 79.8
+      },
+      {
+        "day_of_week": "Friday",
+        "peak_hour": 15,
+        "avg_peak_occupancy": 71.2
+      }
+    ]
+  },
+  "room_bookings": [
+    {
+      "booking_id": "BK001",
+      "room_id": "R001",
+      "room_name": "Conference Room A",
+      "user_id": "faculty_001",
+      "user_name": "Dr. Ramesh Kumar",
+      "start_time": "2025-09-06T13:00:00",
+      "end_time": "2025-09-06T14:30:00",
+      "purpose": "PhD Defense Committee",
+      "expected_attendees": 12,
+      "actual_attendees": 11,
+      "status": "active",
+      "checked_in": true,
+      "check_in_time": "2025-09-06T12:58:00",
+      "auto_release_enabled": true,
+      "grace_period_minutes": 15,
+      "minutes_past_start": 99.3
+    },
+    {
+      "booking_id": "BK002",
+      "room_id": "R002",
+      "room_name": "Lecture Hall 1",
+      "user_id": "faculty_002",
+      "user_name": "Prof. Sunita Sharma",
+      "start_time": "2025-09-06T13:00:00",
+      "end_time": "2025-09-06T14:00:00",
+      "purpose": "Data Structures Lecture",
+      "expected_attendees": 45,
+      "actual_attendees": 32,
+      "status": "scheduled",
+      "checked_in": true,
+      "check_in_time": "2025-09-06T14:38:59.693483",
+      "auto_release_enabled": true,
+      "grace_period_minutes": 15,
+      "minutes_past_start": 99.3
+    },
+    {
+      "booking_id": "BK003",
+      "room_id": "R003",
+      "room_name": "Lab 101",
+      "user_id": "faculty_003",
+      "user_name": "Dr. Anil Patel",
+      "start_time": "2025-09-06T14:00:00",
+      "end_time": "2025-09-06T16:00:00",
+      "purpose": "Machine Learning Lab",
+      "expected_attendees": 25,
+      "actual_attendees": 12,
+      "status": "scheduled",
+      "checked_in": true,
+      "check_in_time": "2025-09-06T14:38:59.693483",
+      "auto_release_enabled": true,
+      "grace_period_minutes": 10,
+      "minutes_past_start": 39.3,
+      "minutes_to_end": 80.7
+    }
+  ],
+  "device_status": [
+    {
+      "device_id": "EM_B001_MAIN",
+      "device_type": "Energy Meter",
+      "status": "online",
+      "last_heartbeat": "2025-09-06T14:39:18.061093",
+      "battery_level": null,
+      "signal_strength": 91.32,
+      "maintenance_due": false
+    },
+    {
+      "device_id": "HVAC_Z001",
+      "device_type": "HVAC Controller",
+      "status": "online",
+      "last_heartbeat": "2025-09-06T14:39:18.061102",
+      "battery_level": null,
+      "signal_strength": 86.25,
+      "maintenance_due": true,
+      "maintenance_reason": "Filter replacement due"
+    },
+    {
+      "device_id": "ENV_R002",
+      "device_type": "Environmental Sensor",
+      "status": "online",
+      "last_heartbeat": "2025-09-06T14:39:18.061108",
+      "battery_level": 14.025472194337242,
+      "signal_strength": 71.34,
+      "maintenance_due": false,
+      "maintenance_reason": null
+    }
+  ],
+  "anomaly_indicators": [
+    {
+      "device_id": "EM_B001_MAIN",
+      "metric": "power_consumption",
+      "current_value": 41.75,
+      "expected_value": 25.0,
+      "deviation_percent": 67.0,
+      "anomaly_score": 1.0,
+      "confidence": 0.9429580511104343
+    }
+  ],
+  "external_factors": {
+    "weather": {
+      "temperature_c": 34.86,
+      "humidity_percent": 63.34,
+      "solar_irradiance": 820.6,
+      "wind_speed_kmh": 12.7,
+      "weather_condition": "partly_cloudy"
+    },
+    "grid_status": {
+      "grid_frequency": 49.83,
+      "grid_voltage": 230.8,
+      "power_quality": "good",
+      "tariff_rate_per_kwh": 4.5,
+      "peak_hours": true
+    },
+    "calendar_info": {
+      "day_type": "weekday",
+      "semester_status": "active",
+      "exam_period": false,
+      "holiday": false,
+      "special_events": []
+    }
+  },
+  "system_config": {
+    "optimization_settings": {
+      "energy_optimization_enabled": true,
+      "auto_hvac_adjustment": true,
+      "lighting_control_enabled": true,
+      "peak_demand_management": true,
+      "optimization_interval_minutes": 15,
+      "energy_saving_target_percent": 25
+    },
+    "anomaly_detection": {
+      "sensitivity_level": "medium",
+      "confidence_threshold": 0.75,
+      "alert_thresholds": {
+        "energy_spike_percent": 25,
+        "temperature_deviation_c": 3.0,
+        "co2_level_ppm": 800,
+        "humidity_deviation_percent": 15
+      }
+    },
+    "auto_release_settings": {
+      "default_grace_period_minutes": 15,
+      "check_in_methods": [
+        "mobile_app",
+        "nfc",
+        "qr_code",
+        "manual"
+      ],
+      "auto_extend_based_on_occupancy": true,
+      "notification_enabled": true
+    }
+  }
+}

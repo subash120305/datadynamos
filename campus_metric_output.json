@@ -1,0 +1,302 @@
+{
+  "timestamp": "2025-09-06T14:39:18.923201",
+  "processing_summary": {
+    "input_file_processed": true,
+    "total_processing_time_seconds": 5.2,
+    "modules_executed": 6,
+    "ai_models_used": [
+      "LSTM",
+      "Isolation Forest",
+      "Genetic Algorithm",
+      "Clustering",
+      "Trend Analysis"
+    ],
+    "confidence_level": 0.87,
+    "learning_enhanced": true,
+    "historical_context": true
+  },
+  "energy_management": {
+    "current_total_power_kw": 95.08,
+    "total_consumption_today_kwh": 852.22,
+    "total_cost_today_inr": 3835.0,
+    "building_efficiency": [
+      {
+        "building_id": "B001",
+        "current_power_kw": 41.75,
+        "efficiency_score": 77.5,
+        "optimization_potential": "Medium",
+        "trend_impact": "stable"
+      },
+      {
+        "building_id": "B002",
+        "current_power_kw": 28.6,
+        "efficiency_score": 83.2,
+        "optimization_potential": "Low",
+        "trend_impact": "stable"
+      },
+      {
+        "building_id": "B003",
+        "current_power_kw": 24.73,
+        "efficiency_score": 75.1,
+        "optimization_potential": "Medium",
+        "trend_impact": "stable"
+      }
+    ],
+    "next_peak_prediction": {
+      "hour": 15,
+      "predicted_consumption_kw": 38.7,
+      "time_to_peak_hours": 1
+    },
+    "trend_analysis": {
+      "trend": "stable",
+      "change_percent": 0,
+      "confidence": 0.5
+    }
+  },
+  "anomaly_detection": {
+    "total_anomalies": 1,
+    "critical_count": 1,
+    "high_count": 0,
+    "anomalies": [
+      {
+        "anomaly_id": "ANO_001",
+        "device_id": "EM_B001_MAIN",
+        "metric": "power_consumption",
+        "severity": "Critical",
+        "priority": 1,
+        "deviation_percent": 67.0,
+        "confidence_score": 0.943,
+        "anomaly_score": 1.0,
+        "ai_recommendation": "Check HVAC systems and identify energy-intensive equipment in EM_B001_MAIN",
+        "suggested_action": "Schedule energy audit",
+        "estimated_resolution_time": "2-4 hours",
+        "trend_context": "stable"
+      }
+    ],
+    "trend_analysis": {
+      "trend": "stable",
+      "change_percent": 0,
+      "confidence": 0.5
+    }
+  },
+  "hvac_lighting_optimization": {
+    "total_optimization_actions": 3,
+    "estimated_power_savings_kw": 0.6,
+    "estimated_hourly_cost_savings": 2.7,
+    "estimated_daily_cost_savings": 32.4,
+    "actions": [
+      {
+        "device_id": "LIGHT_R001",
+        "room_id": "R001",
+        "action_type": "Lighting_Control",
+        "current_lighting_percent": 100,
+        "optimized_lighting_percent": 70,
+        "occupancy_percent": 55.0,
+        "daylight_level_lux": 599.38,
+        "estimated_savings_kw": 0.2,
+        "ai_confidence": 0.9450000000000001,
+        "trend_enhanced": true
+      },
+      {
+        "device_id": "LIGHT_R002",
+        "room_id": "R002",
+        "action_type": "Lighting_Control",
+        "current_lighting_percent": 100,
+        "optimized_lighting_percent": 70,
+        "occupancy_percent": 64.0,
+        "daylight_level_lux": 516.55,
+        "estimated_savings_kw": 0.2,
+        "ai_confidence": 0.9450000000000001,
+        "trend_enhanced": true
+      },
+      {
+        "device_id": "LIGHT_R003",
+        "room_id": "R003",
+        "action_type": "Lighting_Control",
+        "current_lighting_percent": 100,
+        "optimized_lighting_percent": 70,
+        "occupancy_percent": 40.0,
+        "daylight_level_lux": 512.31,
+        "estimated_savings_kw": 0.2,
+        "ai_confidence": 0.9450000000000001,
+        "trend_enhanced": true
+      }
+    ],
+    "trend_analysis": {
+      "trend": "stable",
+      "change_percent": 0,
+      "confidence": 0.5
+    }
+  },
+  "room_booking_management": {
+    "total_active_bookings": 3,
+    "average_utilization_percent": 70.3,
+    "rooms_auto_released": 0,
+    "auto_release_actions": [],
+    "processed_bookings": [
+      {
+        "booking_id": "BK001",
+        "room_id": "R001",
+        "room_name": "Conference Room A",
+        "user_name": "Dr. Ramesh Kumar",
+        "status": "active",
+        "minutes_past_start": 99.3,
+        "minutes_to_end": -9.3,
+        "expected_attendees": 12,
+        "actual_occupancy": 11,
+        "utilization_efficiency": 91.7,
+        "auto_release_decision": "maintain",
+        "auto_release_reason": "",
+        "checked_in": true,
+        "grace_period_adjusted": true
+      },
+      {
+        "booking_id": "BK002",
+        "room_id": "R002",
+        "room_name": "Lecture Hall 1",
+        "user_name": "Prof. Sunita Sharma",
+        "status": "scheduled",
+        "minutes_past_start": 99.3,
+        "minutes_to_end": -39.3,
+        "expected_attendees": 45,
+        "actual_occupancy": 32,
+        "utilization_efficiency": 71.1,
+        "auto_release_decision": "maintain",
+        "auto_release_reason": "",
+        "checked_in": true,
+        "grace_period_adjusted": true
+      },
+      {
+        "booking_id": "BK003",
+        "room_id": "R003",
+        "room_name": "Lab 101",
+        "user_name": "Dr. Anil Patel",
+        "status": "scheduled",
+        "minutes_past_start": 39.3,
+        "minutes_to_end": 80.7,
+        "expected_attendees": 25,
+        "actual_occupancy": 12,
+        "utilization_efficiency": 48.0,
+        "auto_release_decision": "maintain",
+        "auto_release_reason": "",
+        "checked_in": true,
+        "grace_period_adjusted": false
+      }
+    ]
+  },
+  "sustainability_compliance": {
+    "energy_metrics": {
+      "daily_consumption_kwh": 852.22,
+      "energy_use_intensity_kwh_sqft_year": 8.887,
+      "daily_carbon_footprint_kg": 698.82,
+      "average_power_factor": 0.953
+    },
+    "indoor_environment": {
+      "average_co2_ppm": 427.0,
+      "average_air_quality_index": 97.3,
+      "air_quality_score": 97.3
+    },
+    "green_building_score": {
+      "overall_score": 88.2,
+      "certification_level": "Gold",
+      "component_scores": {
+        "energy_efficiency": 100,
+        "indoor_air_quality": 97.3,
+        "resource_utilization": 70.3,
+        "automation_level": 85
+      }
+    },
+    "optimization_impact": {
+      "potential_daily_energy_savings_kwh": 7.2,
+      "potential_daily_cost_savings_inr": 32.4,
+      "potential_daily_carbon_reduction_kg": 5.9,
+      "annual_savings_estimate_inr": 11826.0
+    },
+    "trend_analysis": {
+      "trend": "stable",
+      "change_percent": 0,
+      "confidence": 0.5
+    }
+  },
+  "ai_recommendations": {
+    "total_recommendations": 1,
+    "critical_actions": 1,
+    "high_priority_actions": 0,
+    "estimated_annual_savings": 11826.0,
+    "implementation_timeline": "2-8 weeks for critical items",
+    "recommendations": [
+      {
+        "category": "Critical Maintenance",
+        "priority": "Critical",
+        "recommendation": "Check HVAC systems and identify energy-intensive equipment in EM_B001_MAIN",
+        "expected_impact": "Prevent equipment failure",
+        "implementation_time": "2-4 hours",
+        "confidence": 0.943,
+        "trend_context": "stable"
+      }
+    ],
+    "learning_enhanced": true
+  },
+  "historical_insights": {
+    "data_points_analyzed": 1,
+    "trend_analysis_enabled": true,
+    "learning_algorithm_active": true
+  },
+  "ui_display_data": {
+    "dashboard_cards": {
+      "total_energy_consumption": "852.2 kWh",
+      "energy_cost_today": "\u20b93835.00",
+      "active_anomalies": 1,
+      "room_utilization": "70.3%",
+      "green_score": "88.2/100",
+      "daily_savings_potential": "\u20b932.40"
+    },
+    "alerts": [
+      {
+        "type": "Critical",
+        "message": "1 critical anomalies detected",
+        "action": "Review anomaly detection results"
+      },
+      {
+        "type": "Success",
+        "message": "AI identified \u20b932 daily savings opportunity",
+        "action": "Execute optimization recommendations"
+      },
+      {
+        "type": "Info",
+        "message": "0 rooms auto-released due to no-shows",
+        "action": "Review booking policies"
+      }
+    ],
+    "charts_data": {
+      "energy_consumption_by_building": [
+        {
+          "building": "B001",
+          "consumption": 361.61
+        },
+        {
+          "building": "B002",
+          "consumption": 278.03249999999997
+        },
+        {
+          "building": "B003",
+          "consumption": 212.58
+        }
+      ],
+      "room_utilization": [
+        {
+          "room": "R001",
+          "utilization": 91.7
+        },
+        {
+          "room": "R002",
+          "utilization": 71.1
+        },
+        {
+          "room": "R003",
+          "utilization": 48.0
+        }
+      ]
+    }
+  }
+}

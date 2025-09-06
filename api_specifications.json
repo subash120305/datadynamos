@@ -1,0 +1,367 @@
+{
+  "base_url": "https://api.smartcampus.edu",
+  "version": "v1",
+  "authentication": "Bearer Token (JWT)",
+  "endpoints": {
+    "energy_logs": {
+      "GET /api/v1/energy/logs": {
+        "description": "Retrieve energy consumption logs with filtering",
+        "parameters": {
+          "building_id": "string (optional)",
+          "device_id": "string (optional)",
+          "start_time": "datetime (ISO 8601)",
+          "end_time": "datetime (ISO 8601)",
+          "interval": "string (15min, 1hour, 1day)"
+        },
+        "response": {
+          "data": [
+            {
+              "log_id": "integer",
+              "device_id": "string",
+              "timestamp": "datetime",
+              "energy_consumption_kwh": "float",
+              "voltage": "float",
+              "current": "float",
+              "power_factor": "float",
+              "temperature": "float",
+              "humidity": "float"
+            }
+          ],
+          "total_records": "integer",
+          "page": "integer",
+          "per_page": "integer"
+        }
+      },
+      "POST /api/v1/energy/logs": {
+        "description": "Add new energy consumption data (from IoT devices)",
+        "body": {
+          "device_id": "string (required)",
+          "timestamp": "datetime (required)",
+          "energy_consumption_kwh": "float (required)",
+          "voltage": "float",
+          "current": "float",
+          "power_factor": "float",
+          "temperature": "float",
+          "humidity": "float"
+        },
+        "response": {
+          "log_id": "integer",
+          "status": "created",
+          "message": "Energy log added successfully"
+        }
+      }
+    },
+    "optimization": {
+      "POST /api/v1/optimization/analyze": {
+        "description": "Trigger AI analysis for energy optimization",
+        "body": {
+          "building_id": "string (required)",
+          "optimization_type": "string (HVAC, Lighting, Equipment, All)",
+          "time_window": "integer (hours)",
+          "threshold_savings": "float (minimum kWh to optimize)"
+        },
+        "response": {
+          "optimization_id": "string",
+          "status": "processing",
+          "estimated_completion": "datetime",
+          "preliminary_savings": "float"
+        }
+      },
+      "GET /api/v1/optimization/results/{optimization_id}": {
+        "description": "Get optimization analysis results",
+        "response": {
+          "optimization_id": "string",
+          "building_id": "string",
+          "optimization_type": "string",
+          "energy_saved_kwh": "float",
+          "cost_saved": "float",
+          "ai_confidence": "float",
+          "actions_taken": "string",
+          "recommendations": [
+            {
+              "action": "string",
+              "priority": "string (High, Medium, Low)",
+              "estimated_savings": "float",
+              "implementation_time": "string"
+            }
+          ]
+        }
+      },
+      "POST /api/v1/optimization/execute": {
+        "description": "Execute AI optimization recommendations",
+        "body": {
+          "optimization_id": "string (required)",
+          "actions": [
+            "string array of action IDs"
+          ],
+          "confirm_execution": "boolean (required)"
+        },
+        "response": {
+          "execution_id": "string",
+          "status": "executed",
+          "actions_completed": "integer",
+          "immediate_savings": "float"
+        }
+      }
+    },
+    "bookings": {
+      "GET /api/v1/bookings": {
+        "description": "Retrieve room bookings with filters",
+        "parameters": {
+          "room_id": "string (optional)",
+          "user_id": "string (optional)",
+          "start_date": "date",
+          "end_date": "date",
+          "status": "string (Active, Scheduled, Auto-Released, Cancelled)"
+        },
+        "response": {
+          "bookings": [
+            {
+              "booking_id": "integer",
+              "room_id": "string",
+              "user_id": "string",
+              "booking_start": "datetime",
+              "booking_end": "datetime",
+              "purpose": "string",
+              "attendees": "integer",
+              "status": "string",
+              "auto_released": "boolean"
+            }
+          ]
+        }
+      },
+      "POST /api/v1/bookings": {
+        "description": "Create new room booking",
+        "body": {
+          "room_id": "string (required)",
+          "user_id": "string (required)",
+          "booking_start": "datetime (required)",
+          "booking_end": "datetime (required)",
+          "purpose": "string",
+          "attendees": "integer",
+          "equipment_needed": [
+            "string array"
+          ]
+        },
+        "response": {
+          "booking_id": "integer",
+          "status": "confirmed",
+          "auto_release_time": "datetime",
+          "check_in_methods": [
+            "string array"
+          ]
+        }
+      },
+      "POST /api/v1/bookings/{booking_id}/checkin": {
+        "description": "Check-in to prevent auto-release",
+        "body": {
+          "user_id": "string (required)",
+          "check_in_method": "string (app, nfc, qr_code, manual)",
+          "location_verified": "boolean"
+        },
+        "response": {
+          "status": "checked_in",
+          "check_in_time": "datetime",
+          "auto_release_cancelled": "boolean"
+        }
+      },
+      "PUT /api/v1/bookings/{booking_id}/auto-release": {
+        "description": "Process auto-release logic",
+        "body": {
+          "grace_period_minutes": "integer",
+          "occupancy_detected": "boolean",
+          "manual_override": "boolean"
+        },
+        "response": {
+          "booking_id": "integer",
+          "action_taken": "string (released, extended, maintained)",
+          "next_available_time": "datetime",
+          "notification_sent": "boolean"
+        }
+      }
+    },
+    "anomalies": {
+      "GET /api/v1/anomalies": {
+        "description": "Retrieve detected anomalies",
+        "parameters": {
+          "severity": "string (High, Medium, Low)",
+          "resolved": "boolean",
+          "device_type": "string",
+          "start_date": "date",
+          "end_date": "date"
+        },
+        "response": {
+          "anomalies": [
+            {
+              "anomaly_id": "integer",
+              "device_id": "string",
+              "timestamp": "datetime",
+              "anomaly_type": "string",
+              "severity": "string",
+              "description": "string",
+              "ai_confidence": "float",
+              "resolved": "boolean",
+              "resolution_action": "string"
+            }
+          ]
+        }
+      },
+      "POST /api/v1/anomalies/detect": {
+        "description": "Run anomaly detection on recent data",
+        "body": {
+          "device_ids": [
+            "string array"
+          ],
+          "detection_window_hours": "integer",
+          "sensitivity": "string (high, medium, low)",
+          "anomaly_types": [
+            "string array"
+          ]
+        },
+        "response": {
+          "detection_job_id": "string",
+          "status": "processing",
+          "estimated_completion": "datetime"
+        }
+      }
+    },
+    "compliance": {
+      "GET /api/v1/compliance/sustainability": {
+        "description": "Get sustainability metrics and green building compliance",
+        "parameters": {
+          "building_id": "string (optional)",
+          "metric_type": "string (energy, carbon, efficiency, green_score)",
+          "start_date": "date",
+          "end_date": "date",
+          "certification_standard": "string (LEED, BREEAM, IGBC)"
+        },
+        "response": {
+          "sustainability_metrics": [
+            {
+              "metric_id": "integer",
+              "building_id": "string",
+              "date": "date",
+              "total_energy_kwh": "float",
+              "renewable_energy_kwh": "float",
+              "carbon_footprint_kg": "float",
+              "energy_efficiency_rating": "float",
+              "green_score": "integer",
+              "certification_status": "string"
+            }
+          ],
+          "compliance_summary": {
+            "overall_rating": "string",
+            "areas_of_concern": [
+              "string array"
+            ],
+            "improvement_recommendations": [
+              "string array"
+            ]
+          }
+        }
+      },
+      "POST /api/v1/compliance/report": {
+        "description": "Generate compliance report",
+        "body": {
+          "report_type": "string (daily, weekly, monthly, quarterly)",
+          "buildings": [
+            "string array"
+          ],
+          "standards": [
+            "string array"
+          ],
+          "include_recommendations": "boolean",
+          "delivery_format": "string (pdf, excel, json)"
+        },
+        "response": {
+          "report_id": "string",
+          "status": "generating",
+          "download_url": "string",
+          "estimated_completion": "datetime"
+        }
+      }
+    },
+    "devices": {
+      "GET /api/v1/devices": {
+        "description": "List all IoT devices with status",
+        "parameters": {
+          "building_id": "string (optional)",
+          "device_type": "string (optional)",
+          "status": "string (Active, Inactive, Maintenance)",
+          "location": "string (optional)"
+        },
+        "response": {
+          "devices": [
+            {
+              "device_id": "string",
+              "device_type": "string",
+              "location": "string",
+              "room_id": "string",
+              "building_id": "string",
+              "status": "string",
+              "last_heartbeat": "datetime",
+              "battery_level": "integer",
+              "firmware_version": "string"
+            }
+          ]
+        }
+      },
+      "PUT /api/v1/devices/{device_id}/control": {
+        "description": "Send control commands to IoT devices",
+        "body": {
+          "command": "string (required)",
+          "parameters": "object",
+          "priority": "string (high, normal, low)",
+          "scheduled_time": "datetime (optional)"
+        },
+        "response": {
+          "command_id": "string",
+          "status": "sent",
+          "device_response_expected": "boolean",
+          "execution_time": "datetime"
+        }
+      }
+    }
+  },
+  "websocket_endpoints": {
+    "ws://api.smartcampus.edu/v1/ws/energy/live": {
+      "description": "Real-time energy consumption data stream",
+      "subscription_message": {
+        "action": "subscribe",
+        "building_ids": [
+          "string array"
+        ],
+        "update_interval": "integer (seconds)"
+      },
+      "data_format": {
+        "timestamp": "datetime",
+        "device_id": "string",
+        "building_id": "string",
+        "energy_consumption_kwh": "float",
+        "alert_level": "string (normal, warning, critical)"
+      }
+    },
+    "ws://api.smartcampus.edu/v1/ws/occupancy/live": {
+      "description": "Real-time room occupancy updates",
+      "subscription_message": {
+        "action": "subscribe",
+        "room_ids": [
+          "string array"
+        ],
+        "include_environmental": "boolean"
+      },
+      "data_format": {
+        "timestamp": "datetime",
+        "room_id": "string",
+        "occupancy_count": "integer",
+        "booking_status": "string",
+        "environmental_data": {
+          "temperature": "float",
+          "humidity": "float",
+          "co2_level": "integer",
+          "light_level": "integer"
+        }
+      }
+    }
+  }
+}

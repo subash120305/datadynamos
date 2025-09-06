@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus AI Energy & Facility Optimization</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1><i class="fas fa-leaf"></i> Smart Campus AI Energy & Facility Optimization</h1>
+            <div class="header-info">
+                <span id="current-time"></span>
+                <div class="green-score">
+                    <i class="fas fa-star"></i>
+                    Green Score: <span id="green-score">86</span>/100
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-tabs">
+        <div class="container">
+            <button class="tab-btn active" data-tab="dashboard">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </button>
+            <button class="tab-btn" data-tab="energy">
+                <i class="fas fa-bolt"></i> Energy Management
+            </button>
+            <button class="tab-btn" data-tab="booking">
+                <i class="fas fa-calendar"></i> Room Booking
+            </button>
+            <button class="tab-btn" data-tab="anomaly">
+                <i class="fas fa-exclamation-triangle"></i> Anomaly Detection
+            </button>
+            <button class="tab-btn" data-tab="compliance">
+                <i class="fas fa-certificate"></i> Compliance
+            </button>
+            <button class="tab-btn" data-tab="ai-analysis">
+                <i class="fas fa-brain"></i> AI Analysis
+            </button>
+            <button class="tab-btn" data-tab="scheduler">
+                <i class="fas fa-clock"></i> Scheduler
+            </button>
+        </div>
+    </nav>
+
+    <main class="main">
+        <!-- Dashboard Module -->
+        <section class="tab-content active" id="dashboard">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+                        <div class="stat-info">
+                            <h3 id="energy-saved">145.2 kWh</h3>
+                            <p>Energy Saved Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                        <div class="stat-info">
+                            <h3 id="cost-saved">₹72.6</h3>
+                            <p>Cost Saved Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-leaf"></i></div>
+                        <div class="stat-info">
+                            <h3 id="carbon-reduced">68.4 kg</h3>
+                            <p>Carbon Footprint Reduced</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-exclamation-circle"></i></div>
+                        <div class="stat-info">
+                            <h3 id="active-alerts">2</h3>
+                            <p>Active Alerts</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Real-Time Energy Consumption</h3>
+                        </div>
+                        <div class="card__body">
+                            <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/8aa457db4dd0aa108034c42948aca8fd/6d490d2a-1bcc-469c-b18b-67f8f147b196/c2743524.png" alt="Real-Time Energy Consumption Trends" class="chart-image">
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Energy Heatmap - Hourly Patterns</h3>
+                        </div>
+                        <div class="card__body">
+                            <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/8aa457db4dd0aa108034c42948aca8fd/25cbd0e3-39f5-4e02-a30c-aedc66c31352/cc4e82a0.png" alt="Energy Consumption Heatmap" class="chart-image">
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Live Alerts</h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="live-alerts"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>System Architecture</h3>
+                        </div>
+                        <div class="card__body">
+                            <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/988f3f62-3e60-4ce6-8373-a26613d9a216.png" alt="Smart Campus AI Energy Optimization Architecture" class="chart-image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Energy Management Module -->
+        <section class="tab-content" id="energy">
+            <div class="container">
+                <div class="energy-controls">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Building Energy Status</h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="building-energy-status"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>HVAC Controls</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="hvac-controls">
+                                <div class="control-group">
+                                    <label>Building B001 Temperature</label>
+                                    <input type="range" min="18" max="28" value="22" class="temp-slider" data-building="B001">
+                                    <span class="temp-display">22°C</span>
+                                </div>
+                                <div class="control-group">
+                                    <label>Building B002 Temperature</label>
+                                    <input type="range" min="18" max="28" value="23" class="temp-slider" data-building="B002">
+                                    <span class="temp-display">23°C</span>
+                                </div>
+                                <div class="control-group">
+                                    <label>Building B003 Temperature</label>
+                                    <input type="range" min="18" max="28" value="21" class="temp-slider" data-building="B003">
+                                    <span class="temp-display">21°C</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__header">
+                        <h3>AI Optimization Recommendations</h3>
+                    </div>
+                    <div class="card__body">
+                        <div id="ai-recommendations"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Room Booking Module -->
+        <section class="tab-content" id="booking">
+            <div class="container">
+                <div class="booking-header">
+                    <h3>Room Booking & Auto-Release System</h3>
+                    <button class="btn btn--primary" id="add-booking-btn">
+                        <i class="fas fa-plus"></i> New Booking
+                    </button>
+                </div>
+
+                <div class="room-grid" id="room-grid"></div>
+
+                <div class="card">
+                    <div class="card__header">
+                        <h3>Current Bookings</h3>
+                    </div>
+                    <div class="card__body">
+                        <div id="current-bookings"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Anomaly Detection Module -->
+        <section class="tab-content" id="anomaly">
+            <div class="container">
+                <div class="anomaly-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="stat-info">
+                            <h3>94%</h3>
+                            <p>Detection Accuracy</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-eye"></i></div>
+                        <div class="stat-info">
+                            <h3>247</h3>
+                            <p>Monitored Devices</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-tools"></i></div>
+                        <div class="stat-info">
+                            <h3>1</h3>
+                            <p>Pending Actions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__header">
+                        <h3>Anomaly Detection Dashboard</h3>
+                    </div>
+                    <div class="card__body">
+                        <div id="anomaly-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Compliance Module -->
+        <section class="tab-content" id="compliance">
+            <div class="container">
+                <div class="compliance-grid">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Green Building Certification Progress</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="progress-item">
+                                <div class="progress-label">
+                                    <span>LEED Progress</span>
+                                    <span>78%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 78%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-label">
+                                    <span>IGBC Rating</span>
+                                    <span class="status status--success">Gold</span>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-label">
+                                    <span>Energy Efficiency</span>
+                                    <span>86%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 86%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Sustainability Metrics</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="metric-item">
+                                <div class="metric-icon"><i class="fas fa-recycle"></i></div>
+                                <div class="metric-info">
+                                    <h4>Waste Reduction</h4>
+                                    <p>15.2% this month</p>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-icon"><i class="fas fa-water"></i></div>
+                                <div class="metric-info">
+                                    <h4>Water Conservation</h4>
+                                    <p>8,432 L saved</p>
+                                </div>
+                            </div>
+                            <div class="metric-item">
+                                <div class="metric-icon"><i class="fas fa-solar-panel"></i></div>
+                                <div class="metric-info">
+                                    <h4>Renewable Energy</h4>
+                                    <p>42% of total consumption</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Generate Reports</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="form-group">
+                                <label class="form-label">Report Type</label>
+                                <select class="form-control">
+                                    <option>Monthly Energy Report</option>
+                                    <option>Sustainability Dashboard</option>
+                                    <option>Compliance Audit Trail</option>
+                                    <option>Carbon Footprint Analysis</option>
+                                </select>
+                            </div>
+                            <button class="btn btn--primary btn--full-width">
+                                <i class="fas fa-download"></i> Generate Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Analysis Module -->
+        <section class="tab-content" id="ai-analysis">
+            <div class="container">
+                <div class="ai-processing-summary">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3><i class="fas fa-brain"></i> AI Processing Summary</h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="ai-processing-info"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ai-results-grid">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Energy Management AI Results</h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="energy-ai-results"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>HVAC & Lighting Optimization</h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="hvac-ai-results"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Sustainability Analysis</h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="sustainability-ai-results"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Room Booking Intelligence</h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="booking-ai-results"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scheduler Control Module -->
+        <section class="tab-content" id="scheduler">
+            <div class="container">
+                <div class="scheduler-controls">
+                    <div class="card">
+                        <div class="card__header">
+                            <h3><i class="fas fa-clock"></i> Real-Time Scheduler Control</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="scheduler-status">
+                                <div class="status-indicator">
+                                    <span class="status-label">Scheduler Status:</span>
+                                    <span id="scheduler-status" class="status-badge">Unknown</span>
+                                </div>
+                                <div class="status-indicator">
+                                    <span class="status-label">Next Run:</span>
+                                    <span id="next-run-time">Not scheduled</span>
+                                </div>
+                                <div class="status-indicator">
+                                    <span class="status-label">Last Update:</span>
+                                    <span id="last-update-time">Never</span>
+                                </div>
+                            </div>
+                            
+                            <div class="scheduler-actions">
+                                <button class="btn btn--primary" id="start-scheduler">
+                                    <i class="fas fa-play"></i> Start Scheduler
+                                </button>
+                                <button class="btn btn--outline" id="stop-scheduler">
+                                    <i class="fas fa-stop"></i> Stop Scheduler
+                                </button>
+                                <button class="btn btn--secondary" id="run-cycle">
+                                    <i class="fas fa-sync"></i> Run Single Cycle
+                                </button>
+                                <button class="btn btn--outline" id="refresh-status">
+                                    <i class="fas fa-refresh"></i> Refresh Status
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Real-Time Data Generation</h3>
+                        </div>
+                        <div class="card__body">
+                            <div class="data-generation-info">
+                                <p><strong>Frequency:</strong> Every 15 minutes</p>
+                                <p><strong>Process:</strong> Generate synthetic sensor data → AI Analysis → Update Dashboard</p>
+                                <p><strong>Data Sources:</strong> Energy meters, Environmental sensors, Occupancy sensors, HVAC controllers</p>
+                                <p><strong>AI Models:</strong> LSTM, Isolation Forest, Genetic Algorithm, Clustering, Trend Analysis</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card__header">
+                            <h3>Recent Activity Logs</h3>
+                        </div>
+                        <div class="card__body">
+                            <div id="scheduler-logs" class="logs-container">
+                                <p>Loading logs...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for New Booking -->
+    <div class="modal hidden" id="booking-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New Room Booking</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Room</label>
+                    <select class="form-control" id="room-select">
+                        <option value="R001">Conference Room A (B001)</option>
+                        <option value="R004">Meeting Room B (B002)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Time Slot</label>
+                    <input type="time" class="form-control" id="booking-time">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Duration (hours)</label>
+                    <input type="number" min="1" max="8" value="1" class="form-control" id="booking-duration">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Purpose</label>
+                    <input type="text" class="form-control" id="booking-purpose" placeholder="Meeting purpose">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--outline" id="cancel-booking">Cancel</button>
+                <button class="btn btn--primary" id="confirm-booking">Book Room</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
